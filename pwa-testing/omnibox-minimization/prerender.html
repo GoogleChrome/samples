@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — Prerender Target</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tall-page">
+  <main class="container">
+    <h1>Prerender Target Page</h1>
+    <p class="note">
+      Referenced by Speculation Rules prerender on Page 1.
+    </p>
+
+    <section class="status-bar" aria-label="Page Status">
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-label">Prerender Activated</span>
+          <span class="status-value" id="prerender-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Load Time</span>
+          <span class="status-value" id="load-time">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">BFCache (pageshow)</span>
+          <span class="status-value" id="bfcache-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Scroll Y</span>
+          <span class="status-value" id="scroll-y">0 px</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-spacer">
+      <strong>Scroll down ↓</strong>
+      <span>Navigation controls below ↓</span>
+    </div>
+
+    <section class="card">
+      <h2>Next Actions</h2>
+      <div class="action-list">
+        <a class="action-btn primary" href="index.html">Back to Page 1</a>
+        <a class="action-btn" href="page2.html">Go to Page 2</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+</body>
+</html>

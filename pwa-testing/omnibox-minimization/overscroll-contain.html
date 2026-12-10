@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="locked-viewport">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — overscroll-behavior-y: contain</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="locked-viewport" style="padding: 0;">
+  <div class="inner-scroller">
+    <main class="container">
+      <h1>Full-Screen Scroller (<code>overscroll-behavior-y: contain</code>)</h1>
+      <p class="note">
+        Root viewport has <code>overflow: hidden</code>; scrolling occurs inside
+        a full-height container with <code>overscroll-behavior-y: contain</code>.
+      </p>
+
+      <section class="status-bar" aria-label="Page Status">
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Load Time</span>
+            <span class="status-value" id="load-time">--</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Root scrollH / clientH</span>
+            <span class="status-value" id="viewport-heights">--</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-list">
+        <a class="action-btn primary" href="index.html">Back to Page 1</a>
+      </div>
+
+      <div class="scroll-spacer">
+        <strong>Inner scroll container ↓</strong>
+        <span>Scrollable area</span>
+        <span>End of inner container</span>
+      </div>
+    </main>
+  </div>
+
+  <script src="common.js"></script>
+</body>
+</html>

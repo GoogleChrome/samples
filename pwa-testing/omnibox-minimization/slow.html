@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — Delayed Load</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tall-page">
+  <main class="container">
+    <h1>Delayed Load Page</h1>
+    <p class="note">
+      Navigation response delayed before commit by <code>sw.js</code>.
+    </p>
+
+    <section class="status-bar" aria-label="Page Status">
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-label">Requested Delay</span>
+          <span class="status-value" id="requested-delay">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Measured TTFB</span>
+          <span class="status-value" id="ttfb-ms">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Load Time</span>
+          <span class="status-value" id="load-time">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Service Worker</span>
+          <span class="status-value" id="sw-status">--</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-spacer">
+      <strong>Scroll down ↓</strong>
+      <span>Navigation controls below ↓</span>
+    </div>
+
+    <section class="card">
+      <h2>Next Actions</h2>
+      <div class="action-list">
+        <a class="action-btn primary" href="index.html">Back to Page 1</a>
+        <a class="action-btn" href="slow.html?delay=300">Delayed load (300 ms)</a>
+        <a class="action-btn" href="slow.html?delay=3000">Delayed load (3000 ms)</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const delay = params.get('delay') || '0';
+    document.getElementById('requested-delay').textContent = `${delay} ms`;
+  </script>
+  <script src="common.js"></script>
+</body>
+</html>
