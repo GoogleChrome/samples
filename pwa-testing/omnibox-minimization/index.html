@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — Page 1</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="speculationrules">
+    {
+      "prerender": [
+        {
+          "urls": ["./prerender.html"],
+          "eagerness": "eager"
+        }
+      ]
+    }
+  </script>
+</head>
+<body class="tall-page">
+  <main class="container">
+    <h1>Omnibox Minimization Test (Page 1)</h1>
+    <p class="note">
+      Test pages for browser toolbar behavior across navigations.
+    </p>
+
+    <section class="status-bar" aria-label="Page Status">
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-label">Load Time</span>
+          <span class="status-value" id="load-time">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">BFCache (pageshow)</span>
+          <span class="status-value" id="bfcache-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Service Worker (Slow Load)</span>
+          <span class="status-value" id="sw-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Scroll Y</span>
+          <span class="status-value" id="scroll-y">0 px</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-spacer">
+      <strong>Scroll down ↓</strong>
+      <span>Spacer area</span>
+      <span>Test links below ↓</span>
+    </div>
+
+    <section class="card" id="section-same-origin">
+      <h2>1. Same-Origin Navigations</h2>
+      <div class="action-list">
+        <a class="action-btn primary" href="page2.html">
+          Same-origin link → Page 2
+          <span class="action-sub">&lt;a href="page2.html"&gt;</span>
+        </a>
+
+        <button class="action-btn" id="btn-js-same-origin" type="button">
+          JS navigation → Page 2
+          <span class="action-sub">window.location.href = 'page2.html'</span>
+        </button>
+
+        <button class="action-btn" id="btn-js-reload" type="button">
+          Page-initiated reload
+          <span class="action-sub">window.location.reload()</span>
+        </button>
+
+        <a class="action-btn" href="prerender.html">
+          Prerendered page → Prerender Target
+          <span class="action-sub">Speculation Rules eager prerender</span>
+        </a>
+
+        <button class="action-btn" id="btn-spa-pushstate" type="button">
+          Same-document SPA navigation (pushState)
+          <span class="action-sub" id="spa-status">history.pushState()</span>
+        </button>
+
+        <a class="action-btn" href="#section-hash">
+          Fragment link (#section-hash)
+          <span class="action-sub">Same-document anchor</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="section-short-pages">
+      <h2>2. Short &amp; Non-Scrollable Pages</h2>
+      <div class="action-list">
+        <a class="action-btn" href="short.html">
+          Short page
+          <span class="action-sub">scrollHeight &le; clientHeight</span>
+        </a>
+
+        <a class="action-btn" href="overflow-hidden.html">
+          Root overflow: hidden page
+          <span class="action-sub">html, body { height: 100%; overflow: hidden; }</span>
+        </a>
+
+        <a class="action-btn" href="overscroll-contain.html">
+          Full-screen scroller (overscroll-behavior-y: contain)
+          <span class="action-sub">Inner 100% scroll container with overscroll-behavior-y: contain</span>
+        </a>
+
+        <a class="action-btn" href="touch-none.html">
+          touch-action: none page
+          <span class="action-sub">html, body { height: 100%; overflow: hidden; touch-action: none; }</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="section-slow-load">
+      <h2>3. Delayed Same-Origin Loads (via Service Worker)</h2>
+      <p class="note">
+        Requires Service Worker status above to be <strong>Active (ready)</strong>.
+        Delays the navigation response in <code>sw.js</code> before commit.
+      </p>
+      <div class="action-list">
+        <a class="action-btn" href="slow.html?delay=300">
+          Delayed load (300 ms)
+          <span class="action-sub">slow.html?delay=300</span>
+        </a>
+
+        <a class="action-btn" href="slow.html?delay=3000">
+          Delayed load (3000 ms)
+          <span class="action-sub">slow.html?delay=3000</span>
+        </a>
+
+        <a class="action-btn" href="slow.html?delay=5000">
+          Delayed load (5000 ms)
+          <span class="action-sub">slow.html?delay=5000</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" id="section-cross-origin">
+      <h2>4. Cross-Origin &amp; Other Navigations</h2>
+      <div class="action-list">
+        <a class="action-btn" href="https://example.com/">
+          Cross-origin link → https://example.com/
+          <span class="action-sub">&lt;a href="https://example.com/"&gt;</span>
+        </a>
+
+        <button class="action-btn" id="btn-js-cross-origin" type="button">
+          JS cross-origin navigation → https://example.com/
+          <span class="action-sub">window.location.href = 'https://example.com/'</span>
+        </button>
+
+        <a class="action-btn" href="page2.html" target="_blank" rel="noopener">
+          Same-origin in new tab (target="_blank")
+          <span class="action-sub">&lt;a href="page2.html" target="_blank"&gt;</span>
+        </a>
+
+        <div>
+          <p class="note">
+            Sandboxed iframe (<code>sandbox="allow-top-navigation-by-user-activation"</code>):
+          </p>
+          <iframe
+            class="sandbox-frame"
+            id="sandbox-frame"
+            title="Sandboxed opaque initiator test"
+            sandbox="allow-top-navigation-by-user-activation"
+          ></iframe>
+        </div>
+
+        <div>
+          <label class="note" for="editable-input">Editable text input:</label>
+          <input
+            class="text-input"
+            id="editable-input"
+            type="text"
+            placeholder="Tap to focus input..."
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="section-hash">
+      <h2>Fragment Anchor Target</h2>
+      <p class="note">Anchor target <code>#section-hash</code>.</p>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+</body>
+</html>

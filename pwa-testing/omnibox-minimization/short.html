@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — Short Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Short Page</h1>
+    <p class="note">
+      Content fits within the viewport (<code>scrollHeight &le; clientHeight</code>).
+    </p>
+
+    <section class="status-bar" aria-label="Page Status">
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-label">Load Time</span>
+          <span class="status-value" id="load-time">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">scrollH / clientH</span>
+          <span class="status-value" id="viewport-heights">--</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-list">
+      <a class="action-btn primary" href="index.html">Back to Page 1</a>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+</body>
+</html>

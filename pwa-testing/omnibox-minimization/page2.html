@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Omnibox Minimization Test — Page 2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tall-page">
+  <main class="container">
+    <h1>Page 2</h1>
+    <p class="note">Same-origin destination page.</p>
+
+    <section class="status-bar" aria-label="Page Status">
+      <div class="status-grid">
+        <div class="status-item">
+          <span class="status-label">Load Time</span>
+          <span class="status-value" id="load-time">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">BFCache (pageshow)</span>
+          <span class="status-value" id="bfcache-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Service Worker</span>
+          <span class="status-value" id="sw-status">--</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Scroll Y</span>
+          <span class="status-value" id="scroll-y">0 px</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="scroll-spacer">
+      <strong>Scroll down ↓</strong>
+      <span>Spacer area</span>
+      <span>Navigation controls below ↓</span>
+    </div>
+
+    <section class="card">
+      <h2>Navigation Controls</h2>
+      <div class="action-list">
+        <a class="action-btn primary" href="index.html">
+          Same-origin link → Page 1
+          <span class="action-sub">&lt;a href="index.html"&gt;</span>
+        </a>
+
+        <button class="action-btn" id="btn-history-back" type="button">
+          JS history.back()
+          <span class="action-sub">window.history.back()</span>
+        </button>
+
+        <a class="action-btn" href="https://example.com/">
+          Cross-origin link → https://example.com/
+          <span class="action-sub">&lt;a href="https://example.com/"&gt;</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+</body>
+</html>
