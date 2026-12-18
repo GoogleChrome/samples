@@ -3,43 +3,45 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omnibox Minimization Test — overscroll-behavior-y: contain</title>
+  <title>overscroll-behavior-y: contain — Chat App</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="locked-viewport" style="padding: 0;">
-  <div class="inner-scroller">
-    <main class="container">
-      <h1>Full-Screen Scroller (<code>overscroll-behavior-y: contain</code>)</h1>
-      <p class="note">
-        Root viewport has <code>overflow: hidden</code>; scrolling occurs inside
-        a full-height container with <code>overscroll-behavior-y: contain</code>.
-      </p>
+<body class="locked-viewport chat-shell" data-chat>
+  <header class="mock-topbar chat">
+    <a class="mock-back" href="index.html">&larr; Back</a>
+    <div class="chat-heading">
+      <span class="mock-title">#design-team</span>
+      <span class="chat-sub">overscroll-behavior-y: contain</span>
+    </div>
+    <span class="mock-tag" data-inner-scroll>0 px</span>
+  </header>
 
-      <section class="status-bar" aria-label="Page Status">
-        <div class="status-grid">
-          <div class="status-item">
-            <span class="status-label">Load Time</span>
-            <span class="status-value" id="load-time">--</span>
-          </div>
-          <div class="status-item">
-            <span class="status-label">Root scrollH / clientH</span>
-            <span class="status-value" id="viewport-heights">--</span>
-          </div>
-        </div>
-      </section>
+  <main class="chat-messages" data-chat-messages aria-label="Chat Thread">
+    <div class="chat-top-banner">Top of thread</div>
+    <div class="chat-bubble in"><p>Hey, heading out soon?</p><span class="chat-meta">Maya &middot; 09:12</span></div>
+    <div class="chat-bubble out"><p>Grabbing coffee first.</p><span class="chat-meta">09:13</span></div>
+    <div class="chat-bubble in"><p>Want anything from the bakery?</p><span class="chat-meta">Alex &middot; 09:14</span></div>
+    <div class="chat-bubble out"><p>Almond croissant if they have one.</p><span class="chat-meta">09:14</span></div>
+    <div class="chat-bubble in"><p>Got it, grabbing two.</p><span class="chat-meta">Alex &middot; 09:15</span></div>
+    <div class="chat-bubble in"><p>Are we meeting on the 3rd floor?</p><span class="chat-meta">Maya &middot; 09:16</span></div>
+    <div class="chat-bubble out"><p>Yep, room 304.</p><span class="chat-meta">09:17</span></div>
+    <div class="chat-bubble in"><p>Running 5 min late, train slowed down.</p><span class="chat-meta">Sam &middot; 09:18</span></div>
+    <div class="chat-bubble out"><p>No rush, we can start at 9:35.</p><span class="chat-meta">09:19</span></div>
+    <div class="chat-bubble in"><p>Did you send the updated mock link?</p><span class="chat-meta">Maya &middot; 09:20</span></div>
+    <div class="chat-bubble out"><p>Just dropped it in the doc.</p><span class="chat-meta">09:21</span></div>
+    <div class="chat-bubble in"><p>Looks way cleaner now.</p><span class="chat-meta">Alex &middot; 09:22</span></div>
+    <div class="chat-bubble in"><p>Almost at the elevator.</p><span class="chat-meta">Sam &middot; 09:24</span></div>
+    <div class="chat-bubble out"><p>See you all in a sec!</p><span class="chat-meta">09:25</span></div>
+  </main>
 
-      <div class="action-list">
-        <a class="action-btn primary" href="index.html">Back to Page 1</a>
-      </div>
+  <button class="chat-top-btn" type="button" data-chat-top hidden>&uarr; Top</button>
 
-      <div class="scroll-spacer">
-        <strong>Inner scroll container ↓</strong>
-        <span>Scrollable area</span>
-        <span>End of inner container</span>
-      </div>
-    </main>
-  </div>
+  <form class="chat-composer" data-chat-form>
+    <input type="text" placeholder="Message" data-chat-input aria-label="Message">
+    <button type="submit">Send</button>
+  </form>
 
   <script src="common.js"></script>
+  <script src="mock-pages.js"></script>
 </body>
 </html>

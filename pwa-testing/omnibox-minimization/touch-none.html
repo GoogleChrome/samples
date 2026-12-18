@@ -3,35 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omnibox Minimization Test — touch-action: none</title>
+  <title>touch-action: none — Interactive Map</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="locked-viewport touch-none">
-  <main class="container">
-    <h1><code>touch-action: none</code> Page</h1>
-    <p class="note">
-      <code>html</code> and <code>body</code> have
-      <code>height: 100%; overflow: hidden; touch-action: none;</code>.
-    </p>
+<body class="locked-viewport touch-none map-shell" data-map data-touch-target>
+  <header class="mock-topbar">
+    <a class="mock-back" href="index.html">&larr; Back</a>
+    <span class="mock-title">Map</span>
+    <span class="mock-tag" data-map-mode-label>touch-action: none</span>
+  </header>
 
-    <section class="status-bar" aria-label="Page Status">
-      <div class="status-grid">
-        <div class="status-item">
-          <span class="status-label">Load Time</span>
-          <span class="status-value" id="load-time">--</span>
-        </div>
-        <div class="status-item">
-          <span class="status-label">scrollH / clientH</span>
-          <span class="status-value" id="viewport-heights">--</span>
-        </div>
-      </div>
-    </section>
+  <main class="map-stage" data-map-stage aria-label="Draggable Map">
+    <div class="map-canvas" data-map-canvas>
+      <div class="map-river"></div>
+      <div class="map-highway"></div>
+      <div class="map-park map-park-a"></div>
+      <div class="map-park map-park-b"></div>
+      <div class="map-pin" style="left: 590px; top: 560px;">Central Park</div>
+      <div class="map-pin" style="left: 740px; top: 690px;">Main Station</div>
+      <div class="map-pin" style="left: 630px; top: 760px;">Coffee</div>
+    </div>
 
-    <div class="action-list">
-      <a class="action-btn primary" href="index.html">Back to Page 1</a>
+    <div class="map-hud" data-map-offset>(0, 0) &middot; 1.0x</div>
+
+    <button class="map-mode-btn" type="button" data-map-mode>
+      Use JS preventDefault
+    </button>
+
+    <div class="map-controls">
+      <button class="map-ctrl-btn" type="button" data-map-zoom-in aria-label="Zoom in">+</button>
+      <button class="map-ctrl-btn" type="button" data-map-zoom-out aria-label="Zoom out">&minus;</button>
+      <button class="map-ctrl-btn" type="button" data-map-reset>Reset</button>
     </div>
   </main>
 
   <script src="common.js"></script>
+  <script src="mock-pages.js"></script>
 </body>
 </html>
