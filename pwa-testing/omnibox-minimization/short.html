@@ -3,32 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Omnibox Minimization Test — Short Page</title>
+  <title>Short Page — Order Receipt</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <main class="container">
-    <h1>Short Page</h1>
-    <p class="note">
-      Content fits within the viewport (<code>scrollHeight &le; clientHeight</code>).
-    </p>
+<body class="receipt-shell">
+  <header class="mock-topbar">
+    <a class="mock-back" href="index.html">&larr; Back</a>
+    <span class="mock-title">Order receipt</span>
+    <span class="mock-tag" id="viewport-heights">--</span>
+  </header>
 
-    <section class="status-bar" aria-label="Page Status">
-      <div class="status-grid">
-        <div class="status-item">
-          <span class="status-label">Load Time</span>
-          <span class="status-value" id="load-time">--</span>
+  <main class="receipt-wrap">
+    <section class="receipt-card" aria-label="Order Confirmation">
+      <div class="receipt-check" aria-hidden="true">&#10003;</div>
+      <h1>Order #4821 Confirmed</h1>
+      <div class="receipt-rows">
+        <div class="receipt-row">
+          <span>Espresso Beans</span>
+          <span>$16.00</span>
         </div>
-        <div class="status-item">
-          <span class="status-label">scrollH / clientH</span>
-          <span class="status-value" id="viewport-heights">--</span>
+        <div class="receipt-row">
+          <span>Shipping</span>
+          <span>Free</span>
+        </div>
+        <div class="receipt-row total">
+          <span>Total</span>
+          <span>$16.00</span>
         </div>
       </div>
     </section>
-
-    <div class="action-list">
-      <a class="action-btn primary" href="index.html">Back to Page 1</a>
-    </div>
   </main>
 
   <script src="common.js"></script>
